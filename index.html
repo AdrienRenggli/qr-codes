@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Studio — Custom QR Code Generator</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <!-- QR Code Matrix Generator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shadow-indigo-600/20">
+          <!-- QR Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <path stroke-linecap="round" d="M14 14h3v3h-3zM20 14v3m0 3h-3m-3 0h.01" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-none">QR Studio</h1>
+          <p class="text-xs text-slate-500 mt-0.5">Custom Vector & Raster QR Generator</p>
+        </div>
+      </div>
+
+      <button id="btnReset" type="button" class="text-xs font-medium text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- LEFT COLUMN: Customization Controls -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- Section Navigation Tabs -->
+        <nav class="bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm flex gap-1 overflow-x-auto" aria-label="Customization sections">
+          <button data-tab="content" class="tab-btn flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+            Content
+          </button>
+          <button data-tab="design" class="tab-btn flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+            Design
+          </button>
+          <button data-tab="logo" class="tab-btn flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            Logo
+          </button>
+          <button data-tab="settings" class="tab-btn flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            Settings
+          </button>
+        </nav>
+
+        <!-- TAB 1: CONTENT -->
+        <section id="panel-content" class="tab-panel bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+          <!-- Content Type Switcher -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">Content Type</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-ctype="url" class="ctype-btn py-2.5 px-3 rounded-xl border text-sm font-medium transition-all border-indigo-600 bg-indigo-50/70 text-indigo-700">
+                URL / Text
+              </button>
+              <button type="button" data-ctype="wifi" class="ctype-btn py-2.5 px-3 rounded-xl border text-sm font-medium transition-all border-slate-200 bg-white text-slate-600 hover:bg-slate-50">
+                Wi-Fi
+              </button>
+              <button type="button" data-ctype="email" class="ctype-btn py-2.5 px-3 rounded-xl border text-sm font-medium transition-all border-slate-200 bg-white text-slate-600 hover:bg-slate-50">
+                Email
+              </button>
+            </div>
+          </div>
+
+          <!-- URL / Text Fields -->
+          <div id="fields-url" class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="inputText" class="block text-sm font-medium text-slate-700">Website URL or Plain Text</label>
+              <span id="charCount" class="text-xs text-slate-400">19 chars</span>
+            </div>
+            <textarea id="inputText" rows="3" placeholder="https://example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all resize-y">https://example.com</textarea>
+            <p class="text-xs text-slate-500">Your QR code updates automatically in real time as you type.</p>
+          </div>
+
+          <!-- Wi-Fi Fields -->
+          <div id="fields-wifi" class="hidden space-y-4">
+            <div>
+              <label for="wifiSsid" class="block text-sm font-medium text-slate-700 mb-1">Network Name (SSID)</label>
+              <input id="wifiSsid" type="text" placeholder="MyHomeNetwork" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="wifiPass" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                <input id="wifiPass" type="text" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none" />
+              </div>
+              <div>
+                <label for="wifiEnc" class="block text-sm font-medium text-slate-700 mb-1">Security</label>
+                <select id="wifiEnc" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
+                  <option value="WPA">WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">None (Open)</option>
+                </select>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="wifiHidden" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span class="text-sm text-slate-700">Hidden network</span>
+            </label>
+          </div>
+
+          <!-- Email Fields -->
+          <div id="fields-email" class="hidden space-y-4">
+            <div>
+              <label for="emailTo" class="block text-sm font-medium text-slate-700 mb-1">Recipient Email</label>
+              <input id="emailTo" type="email" placeholder="hello@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none" />
+            </div>
+            <div>
+              <label for="emailSubject" class="block text-sm font-medium text-slate-700 mb-1">Subject</label>
+              <input id="emailSubject" type="text" placeholder="Quick question" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none" />
+            </div>
+            <div>
+              <label for="emailBody" class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+              <textarea id="emailBody" rows="2" placeholder="Hi there..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none resize-y"></textarea>
+            </div>
+          </div>
+
+          <!-- Quick Error Correction Selector inside Content for immediate access -->
+          <div class="pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Error Correction (Loss Tolerance)</label>
+              <span class="text-xs text-slate-400">Higher = more resilient</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="eccGroup">
+              <button type="button" data-ecc="L" class="ecc-btn p-2.5 rounded-xl border text-left transition-all border-slate-200 hover:bg-slate-50">
+                <div class="text-sm font-bold text-slate-800">L — Low</div>
+                <div class="text-xs text-slate-500">~7% recovery</div>
+              </button>
+              <button type="button" data-ecc="M" class="ecc-btn p-2.5 rounded-xl border text-left transition-all border-indigo-600 bg-indigo-50/70">
+                <div class="text-sm font-bold text-indigo-900">M — Medium</div>
+                <div class="text-xs text-indigo-600">~15% recovery</div>
+              </button>
+              <button type="button" data-ecc="Q" class="ecc-btn p-2.5 rounded-xl border text-left transition-all border-slate-200 hover:bg-slate-50">
+                <div class="text-sm font-bold text-slate-800">Q — Quartile</div>
+                <div class="text-xs text-slate-500">~25% recovery</div>
+              </button>
+              <button type="button" data-ecc="H" class="ecc-btn p-2.5 rounded-xl border text-left transition-all border-slate-200 hover:bg-slate-50">
+                <div class="text-sm font-bold text-slate-800">H — High</div>
+                <div class="text-xs text-slate-500">~30% recovery</div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: DESIGN -->
+        <section id="panel-design" class="tab-panel hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-6">
+          <!-- Curated Color Presets -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">Quick Color Presets</label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-preset="classic" class="preset-btn flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-xs font-medium text-slate-700 transition-all">
+                <span class="w-4 h-4 rounded-full bg-slate-900 border border-slate-300"></span> Classic Black
+              </button>
+              <button type="button" data-preset="navy" class="preset-btn flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-xs font-medium text-slate-700 transition-all">
+                <span class="w-4 h-4 rounded-full bg-[#1e3a8a]"></span> Deep Navy
+              </button>
+              <button type="button" data-preset="emerald" class="preset-btn flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-xs font-medium text-slate-700 transition-all">
+                <span class="w-4 h-4 rounded-full bg-[#065f46]"></span> Emerald
+              </button>
+              <button type="button" data-preset="sunset" class="preset-btn flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-xs font-medium text-slate-700 transition-all">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-rose-500 to-amber-500"></span> Sunset Gradient
+              </button>
+              <button type="button" data-preset="royal" class="preset-btn flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-xs font-medium text-slate-700 transition-all">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600"></span> Royal Purple
+              </button>
+            </div>
+          </div>
+
+          <!-- Colors & Gradient -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+            <!-- Foreground -->
+            <div class="space-y-3 p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/60">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-800">Foreground</span>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-600">
+                  <input id="useGradient" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                  Gradient
+                </label>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 flex-1">
+                  <input id="fgColor" type="color" value="#0f172a" class="w-9 h-9 rounded-lg" />
+                  <span id="fgColorHex" class="text-xs font-mono text-slate-600 uppercase">#0f172a</span>
+                </div>
+                <div id="fgColor2Wrap" class="hidden items-center gap-2 flex-1">
+                  <input id="fgColor2" type="color" value="#4f46e5" class="w-9 h-9 rounded-lg" />
+                  <span id="fgColor2Hex" class="text-xs font-mono text-slate-600 uppercase">#4f46e5</span>
+                </div>
+              </div>
+              <div id="gradientAngleWrap" class="hidden pt-1">
+                <div class="flex justify-between text-xs text-slate-500 mb-1">
+                  <span>Gradient Angle</span>
+                  <span id="gradientAngleVal">45°</span>
+                </div>
+                <input id="gradientAngle" type="range" min="0" max="360" value="45" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+              </div>
+            </div>
+
+            <!-- Background -->
+            <div class="space-y-3 p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/60">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-800">Background</span>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-600">
+                  <input id="transparentBg" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                  Transparent
+                </label>
+              </div>
+              <div id="bgColorWrap" class="flex items-center gap-2">
+                <input id="bgColor" type="color" value="#ffffff" class="w-9 h-9 rounded-lg" />
+                <span id="bgColorHex" class="text-xs font-mono text-slate-600 uppercase">#ffffff</span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-tight">Transparent applies to PNG, SVG & WebP (JPEG uses white).</p>
+            </div>
+          </div>
+
+          <!-- Module (Dot) Style -->
+          <div class="pt-4 border-t border-slate-100">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">Module (Dot) Style</label>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <button type="button" data-dot="square" class="dot-btn p-2.5 rounded-xl border text-center text-xs font-medium transition-all border-slate-200 hover:bg-slate-50">Square</button>
+              <button type="button" data-dot="rounded" class="dot-btn p-2.5 rounded-xl border text-center text-xs font-medium transition-all border-indigo-600 bg-indigo-50/70 text-indigo-700">Rounded</button>
+              <button type="button" data-dot="dots" class="dot-btn p-2.5 rounded-xl border text-center text-xs font-medium transition-all border-slate-200 hover:bg-slate-50">Dots</button>
+              <button type="button" data-dot="extra-rounded" class="dot-btn p-2.5 rounded-xl border text-center text-xs font-medium transition-all border-slate-200 hover:bg-slate-50">Connected</button>
+              <button type="button" data-dot="diamond" class="dot-btn p-2.5 rounded-xl border text-center text-xs font-medium transition-all border-slate-200 hover:bg-slate-50">Diamond</button>
+            </div>
+          </div>
+
+          <!-- Corner Eye Style & Color -->
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Corner Eye (Finder) Style</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-600">
+                <input id="useEyeColor" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                Custom Eye Color
+              </label>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-eye="square" class="eye-btn p-2.5 rounded-xl border text-center text-xs font-medium transition-all border-slate-200 hover:bg-slate-50">Square</button>
+              <button type="button" data-eye="rounded" class="eye-btn p-2.5 rounded-xl border text-center text-xs font-medium transition-all border-indigo-600 bg-indigo-50/70 text-indigo-700">Rounded</button>
+              <button type="button" data-eye="circle" class="eye-btn p-2.5 rounded-xl border text-center text-xs font-medium transition-all border-slate-200 hover:bg-slate-50">Circle</button>
+            </div>
+            <div id="eyeColorWrap" class="hidden items-center gap-2.5 pt-1">
+              <input id="eyeColor" type="color" value="#4f46e5" class="w-8 h-8 rounded-lg" />
+              <span id="eyeColorHex" class="text-xs font-mono text-slate-600 uppercase">#4f46e5</span>
+              <span class="text-xs text-slate-400">Accent color for the 3 corner finder patterns</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: LOGO -->
+        <section id="panel-logo" class="tab-panel hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+          <!-- Upload Dropzone -->
+          <div id="dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/30 rounded-2xl p-6 text-center transition-all cursor-pointer">
+            <input id="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+            </div>
+            <p class="text-sm font-semibold text-slate-700">Click to upload or drag & drop a logo</p>
+            <p class="text-xs text-slate-500 mt-1">Supports PNG, JPG, SVG, WebP, GIF</p>
+          </div>
+
+          <!-- Uploaded Logo Preview Bar -->
+          <div id="logoPreviewBar" class="hidden items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-3 min-w-0">
+              <img id="logoThumb" src="" alt="Logo preview" class="w-11 h-11 rounded-lg object-contain bg-white border border-slate-200 p-1" />
+              <div class="min-w-0">
+                <p id="logoFileName" class="text-sm font-medium text-slate-800 truncate">logo.png</p>
+                <p class="text-xs text-slate-500">Embedded in center</p>
+              </div>
+            </div>
+            <button id="btnRemoveLogo" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">
+              Remove
+            </button>
+          </div>
+
+          <!-- Logo Customization Controls -->
+          <div id="logoControls" class="space-y-5 opacity-50 pointer-events-none transition-opacity">
+            <!-- Size Slider -->
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <label for="logoSize" class="font-medium text-slate-700">Logo Size</label>
+                <span id="logoSizeVal" class="text-xs font-mono font-semibold text-indigo-600">22%</span>
+              </div>
+              <input id="logoSize" type="range" min="10" max="35" value="22" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+            </div>
+
+            <!-- Padding Slider -->
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <label for="logoPadding" class="font-medium text-slate-700">Logo Padding / Margin</label>
+                <span id="logoPaddingVal" class="text-xs font-mono font-semibold text-indigo-600">6 px</span>
+              </div>
+              <input id="logoPadding" type="range" min="0" max="24" value="6" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+            </div>
+
+            <!-- Logo Shape -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Logo Shape</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-lshape="square" class="lshape-btn py-2 px-3 rounded-xl border text-xs font-medium border-slate-200 hover:bg-slate-50">Square</button>
+                <button type="button" data-lshape="rounded" class="lshape-btn py-2 px-3 rounded-xl border text-xs font-medium border-indigo-600 bg-indigo-50/70 text-indigo-700">Rounded</button>
+                <button type="button" data-lshape="circle" class="lshape-btn py-2 px-3 rounded-xl border text-xs font-medium border-slate-200 hover:bg-slate-50">Circle</button>
+              </div>
+            </div>
+
+            <!-- Excavate Toggle -->
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+              <input id="logoExcavate" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <div>
+                <div class="text-sm font-semibold text-slate-800">Clear modules behind logo (Excavate)</div>
+                <div class="text-xs text-slate-500 mt-0.5">Removes QR dots behind the logo area for cleaner visuals and better scannability.</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- TAB 4: SETTINGS -->
+        <section id="panel-settings" class="tab-panel hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-6">
+          <!-- Quiet Zone -->
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="quietZone" class="font-medium text-slate-700">Quiet Zone (Outer Margin)</label>
+              <span id="quietZoneVal" class="text-xs font-mono font-semibold text-indigo-600">4 modules</span>
+            </div>
+            <input id="quietZone" type="range" min="0" max="8" value="4" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+            <p class="text-xs text-slate-500 mt-1.5">Standard QR scanners recommend at least 2–4 modules of quiet margin around the code.</p>
+          </div>
+
+          <!-- Export Resolution -->
+          <div class="pt-4 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-700 mb-2.5">Raster Export Resolution (PNG, JPEG, WebP)</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-size="512" class="size-btn py-2.5 px-3 rounded-xl border text-sm font-medium transition-all border-slate-200 hover:bg-slate-50">512 × 512</button>
+              <button type="button" data-size="1024" class="size-btn py-2.5 px-3 rounded-xl border text-sm font-medium transition-all border-indigo-600 bg-indigo-50/70 text-indigo-700">1024 × 1024</button>
+              <button type="button" data-size="2048" class="size-btn py-2.5 px-3 rounded-xl border text-sm font-medium transition-all border-slate-200 hover:bg-slate-50">2048 × 2048</button>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">SVG exports are infinitely scalable vector graphics regardless of this setting.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Sticky Live Preview & Export -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-sm font-semibold text-slate-800">Live Preview</h2>
+            <span id="qrMetaBadge" class="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">ECC: M • 1024px</span>
+          </div>
+
+          <!-- QR Preview Box -->
+          <div id="previewWrapper" class="w-full aspect-square max-w-[340px] mx-auto rounded-2xl border border-slate-200/80 flex items-center justify-center p-4 overflow-hidden transition-colors bg-slate-50">
+            <div id="qrContainer" class="w-full h-full flex items-center justify-center">
+              <!-- Live SVG injected here -->
+            </div>
+          </div>
+
+          <!-- Scannability Alerts -->
+          <div class="mt-4 space-y-2.5">
+            <!-- Logo + Low ECC Notice -->
+            <div id="alertLogoEcc" class="hidden items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs">
+              <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+              <div class="flex-1">
+                <p class="font-semibold">Logo detected with lower error correction</p>
+                <p class="text-amber-800/90 mt-0.5">Logos cover data modules. Switching to High (H) ensures reliable scanning.</p>
+                <button id="btnQuickHighEcc" type="button" class="mt-2 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold transition-colors">
+                  Switch to High (H)
+                </button>
+              </div>
+            </div>
+
+            <!-- Low Contrast Notice -->
+            <div id="alertContrast" class="hidden items-start gap-2.5 p-3 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-900 text-xs">
+              <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <div>
+                <p class="font-semibold">Low color contrast detected</p>
+                <p class="text-rose-800/90 mt-0.5">QR scanners require strong contrast between foreground and background colors.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Actions -->
+          <div class="mt-5 pt-5 border-t border-slate-100 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button data-export="png" class="export-btn py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-600/20 transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                PNG
+              </button>
+              <button data-export="svg" class="export-btn py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                SVG
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-export="jpeg" class="export-btn py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all">
+                JPEG
+              </button>
+              <button data-export="webp" class="export-btn py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all">
+                WebP
+              </button>
+              <button id="btnCopyImg" type="button" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200/80 bg-white/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-xs leading-5 text-slate-500">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p>QR Studio a été créé avec l’aide de l’IA. Ce projet est né du ras-le-bol des générateurs de QR code truffés de publicités, de redirections ou offrant trop peu de personnalisation.</p>
+        <a href="https://github.com/AdrienRenggli/qr-codes" target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-indigo-700 hover:text-indigo-900 underline underline-offset-2">Voir le dépôt sur GitHub</a>
+      </div>
+      <p class="mt-2">Aucune publicité ni aucun mécanisme de suivi n’est intégré. Le QR code est généré dans votre navigateur et son contenu n’est pas envoyé par l’application ; les bibliothèques et polices sont toutefois chargées depuis leurs CDN.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 max-w-[calc(100vw-2.5rem)] sm:max-w-xl translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+    <svg id="toastIcon" class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <span id="toastMsg">Notification</span>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Règles de présentation personnalisées extraites de la page source. */
+body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Subtle checkerboard for transparent QR preview */
+    .checkerboard {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+    /* Custom range slider styling */
+    input[type="range"] {
+      accent-color: #4f46e5;
+    }
+    /* Custom color input styling */
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      border-radius: 0.5rem;
+    }
